@@ -32,7 +32,7 @@ button { cursor: pointer; touch-action: manipulation; }
 
 :focus-visible { outline: 3px solid var(--ganda); outline-offset: 3px; }
 
-.top, main, footer { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.top, main { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
 .name { font-size: 1.375rem; font-weight: 800; font-stretch: 112%; }
@@ -142,7 +142,7 @@ h1 {
 
 .records {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem 3.5rem;
-  border-top: 1px solid #2E6657; padding-block: 3rem;
+  border-top: 1px solid #2E6657; padding-block: 3rem 5rem;
 }
 .records p { color: var(--leaf); margin-top: .75rem; max-width: 38em; }
 #recent { list-style: none; padding: 0; margin-top: .75rem; }
@@ -153,9 +153,6 @@ h1 {
 .start { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; }
 .start input { background: var(--paper); color: var(--ink); border: 0; border-radius: 6px; padding: .4rem .7rem; }
 #reset { margin-top: .75rem; }
-
-footer { padding-block: 0 5rem; color: var(--leaf); }
-footer a { color: var(--paper); text-underline-offset: .3em; }
 
 /* Toast and dialog */
 .toast {
@@ -189,7 +186,7 @@ dialog :focus-visible { outline-color: var(--pond); }
   .records { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .top, main, footer { width: calc(100% - 2rem); }
+  .top, main { width: calc(100% - 2rem); }
   .ask { margin-top: 1.5rem; }
   .band { padding: .6rem .6rem; }
   .pick-num { font-size: 3.75rem; }
@@ -205,7 +202,7 @@ dialog :focus-visible { outline-color: var(--pond); }
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
   body { background: #fff; }
-  .top, .today, .notes, .records, .sheet-head p, footer, .toast { display: none !important; }
+  .top, .today, .notes, .records, .sheet-head p, .toast { display: none !important; }
   main { width: 100%; }
   .sheet { margin: 0; padding: 0; }
   .sheet-head { margin-bottom: 4mm; }
