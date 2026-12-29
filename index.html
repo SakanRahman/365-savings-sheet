@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>৩৬৫ দিনের জমার খাতা: বছর শেষে ৬৬,৭৯৫ টাকা</title>
+<meta name="description" content="১ থেকে ৩৬৫ পর্যন্ত সংখ্যা। প্রতিদিন যেকোনো একটা কাটো, তত টাকা জমাও। বছর শেষে ৬৬,৭৯৫ টাকা।">
+<meta name="theme-color" content="#0B4437">
+<link rel="canonical" href="https://sakanrahman.github.io/365-savings-sheet/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakanrahman.github.io/365-savings-sheet/">
+<meta property="og:title" content="৩৬৫ দিনের জমার খাতা | The 365 Savings Sheet">
+<meta property="og:description" content="১ থেকে ৩৬৫ পর্যন্ত সংখ্যা। প্রতিদিন যেকোনো একটা কাটো, তত টাকা জমাও। বছর শেষে ৬৬,৭৯৫ টাকা।">
+<meta property="og:image" content="https://sakanrahman.github.io/365-savings-sheet/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FBFDF8'/%3E%3Cpath d='M8 9 L24 23 M23 8 L9 24' stroke='%23C8142F' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="name" data-t="name">৩৬৫ দিনের জমার খাতা</span>
+  <button type="button" class="line" id="lang" lang="en">English</button>
+</header>
+
+<main>
+  <section class="today">
+    <div class="today-main">
+      <h1 data-t="headline">প্রতিদিন একটা সংখ্যা কাটো। বছর শেষে ৬৬,৭৯৫ টাকা।</h1>
+
+      <div class="ask" id="ask">
+        <h2 id="ask-title" data-t="ask">আজ হাতে কেমন টাকা আছে?</h2>
+        <div class="bands" id="bands" role="group" aria-labelledby="ask-title"></div>
+        <div class="pick" id="pick" aria-live="polite">
+          <p class="pick-empty" id="pick-empty"></p>
+          <div class="pick-on" id="pick-on" hidden>
+            <strong class="pick-num" id="pick-num"></strong>
+            <div class="pick-actions">
+              <button type="button" class="save" id="save"></button>
+              <button type="button" class="plain" id="another" data-t="another">অন্য একটা দাও</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="line" id="remind-open" data-t="remindOpen">রোজ মনে করিয়ে দাও</button>
+      </div>
+
+      <div class="finished" id="finished" hidden>
+        <h2 data-t="doneTitle">৩৬৫টা সংখ্যাই কাটা শেষ!</h2>
+        <p data-t="doneText">এবার ব্যাংকটা ভাঙো। পুরো ৬৬,৭৯৫ টাকা তোমার।</p>
+      </div>
+    </div>
+
+    <div class="bank">
+      <svg id="pot" viewBox="0 0 480 456" role="img" aria-labelledby="pot-title">
+        <title id="pot-title"></title>
+        <defs>
+          <clipPath id="body-clip"><path d="M240 82 C360 82 446 160 446 262 C446 350 392 412 322 438 L158 438 C88 412 34 350 34 262 C34 160 120 82 240 82 Z"/></clipPath>
+          <clipPath id="above-slot"><rect x="0" y="-120" width="480" height="236"/></clipPath>
+        </defs>
+        <ellipse cx="240" cy="440" rx="150" ry="13" fill="#07332A"/>
+        <path d="M212 92 C214 70 224 66 224 52 C224 40 231 34 240 34 C249 34 256 40 256 52 C256 66 266 70 268 92 Z" fill="#9C3823"/>
+        <g clip-path="url(#body-clip)">
+          <rect width="480" height="456" fill="#A23D26"/>
+          <ellipse cx="212" cy="232" rx="212" ry="188" fill="#B5472F"/>
+        </g>
+        <g id="dots"></g>
+        <rect x="190" y="109" width="100" height="13" rx="6.5" fill="#3B120A"/>
+        <g clip-path="url(#above-slot)"><g id="coin"><circle cx="240" cy="70" r="28" fill="#FFB81C"/><circle cx="240" cy="70" r="21" fill="none" stroke="#B97A00" stroke-width="2.5"/><text x="240" y="82" text-anchor="middle" font-size="32" font-weight="700" fill="#7A4F00">৳</text></g></g>
+        <path id="crack" d="M262 122 L276 160 L250 196 L292 238 L262 284 L300 330 L282 372 L300 438 M250 196 L196 214 L172 262 L120 280 M292 238 L350 226 L384 262 M262 284 L214 326 L206 380" fill="none" stroke="#3B120A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div class="sum">
+        <p class="sum-big"><span data-t="saved">জমেছে</span> <strong id="total"></strong></p>
+        <p id="progress"></p>
+        <p id="pace"></p>
+        <label class="goal"><span data-t="goal">কিসের জন্য জমাচ্ছো?</span>
+          <input type="text" id="goal" maxlength="60" autocomplete="off"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title"></h2>
+      <p data-t="sheetHint">যত টাকা জমালে, সেই সংখ্যায় চাপ দাও। ভুল হলে আবার চাপ দিলেই ফিরে আসবে।</p>
+    </div>
+    <div class="grid" id="grid" role="group" aria-labelledby="sheet-title"></div>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h2 data-t="howTitle">নিয়মটা এই</h2>
+      <ol>
+        <li data-t="how1">খাতা থেকে যেকোনো একটা সংখ্যা বেছে নাও।</li>
+        <li data-t="how2">ঠিক তত টাকা আলাদা করে রাখো।</li>
+        <li data-t="how3">সংখ্যাটা কেটে দাও। ওটা আর ফিরে আসবে না।</li>
+      </ol>
+      <p data-t="howMiss">একদিন বাদ গেলে পরদিন দুটো কাটো।</p>
+    </div>
+    <div>
+      <h2 data-t="orderTitle">১, ২, ৩ করে এগোলে ডিসেম্বরে আটকে যাবে</h2>
+      <p data-t="orderText">ক্রম মেনে জমালে জানুয়ারিতে লাগে মাত্র ৪৯৬ টাকা, আর ডিসেম্বরে একাই ১০,৮৫০ টাকা। তাই হাত খালি থাকলে ছোট সংখ্যা কাটো, বেতনের দিন বড়টা। যে ক্রমেই কাটো, যোগফল একই থাকে।</p>
+    </div>
+    <div>
+      <h2 data-t="keepTitle">রোজ খরচের অ্যাকাউন্টে রেখো না</h2>
+      <p data-t="keepText">যে বিকাশ বা ব্যাংক অ্যাকাউন্ট থেকে রোজ খরচ করো, জমানো টাকা সেখানে রাখলে রিচার্জ আর খাওয়াদাওয়ায় মিশে যাবে। মাটির ব্যাংকে রাখো, কিংবা এমন আলাদা অ্যাকাউন্টে যেটায় হাত দাও না।</p>
+    </div>
+  </section>
+
+  <section class="records">
+    <div>
+      <h2 data-t="recentTitle">শেষ যা জমিয়েছো</h2>
+      <p id="recent-empty" data-t="recentEmpty">এখনো কিছু কাটা হয়নি। ছোট একটা সংখ্যা দিয়ে শুরু করো।</p>
+      <ul id="recent"></ul>
+    </div>
+    <div>
+      <h2 data-t="careTitle">খাতাটা যত্নে রাখো</h2>
+      <p data-t="careText">তোমার হিসাব শুধু এই ব্রাউজারেই থাকে। ব্রাউজারের ডেটা মুছলে বা ফোন বদলালে হারিয়ে যাবে, তাই মাসে একবার ব্যাকআপ নামিয়ে রাখো।</p>
+      <div class="tools">
+        <button type="button" class="line" id="backup" data-t="backup">ব্যাকআপ নামাও</button>
+        <button type="button" class="line" id="restore" data-t="restore">ব্যাকআপ ফেরাও</button>
+        <button type="button" class="line" id="print" data-t="print">খাতা প্রিন্ট করো</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <label class="start"><span data-t="start">চ্যালেঞ্জ শুরুর দিন</span> <input type="date" id="start"></label>
+      <button type="button" class="plain" id="reset" data-t="reset">সব মুছে নতুন করে শুরু করো</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span data-t="credit">আইডিয়াটা পেয়েছি আসিফ রায়হানের ভিডিও থেকে:</span>
+    <a href="https://www.facebook.com/watch/?v=1151844681050430" target="_blank" rel="noopener" data-t="creditLink">ভিডিওটা দেখো</a></p>
+  <p><span data-t="open">এটা সবার জন্য ফ্রি, আর এর কোডও খোলা:</span>
+    <a href="https://github.com/SakanRahman/365-savings-sheet" target="_blank" rel="noopener" data-t="openLink">GitHub-এ দেখো</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span> <button type="button" id="toast-undo"></button></div>
+
+<dialog id="dialog" aria-labelledby="dialog-text">
+  <p id="dialog-text"></p>
+  <form method="dialog">
+    <button class="line" value="no" id="dialog-no"></button>
+    <button class="danger" value="yes" id="dialog-yes"></button>
+  </form>
+</dialog>
+
+<dialog id="remind" aria-labelledby="remind-title">
+  <h2 id="remind-title" data-t="remindTitle">রোজ কখন মনে করাব?</h2>
+  <p data-t="remindText">তোমার ক্যালেন্ডারে প্রতিদিনের একটা রিমাইন্ডার বসবে, চ্যালেঞ্জের শেষ দিন পর্যন্ত। বন্ধ করতে চাইলে ক্যালেন্ডার থেকে মুছে দিলেই হবে।</p>
+  <label class="remind-time"><span data-t="remindTime">সময়</span> <input type="time" id="remind-time" required></label>
+  <div class="remind-to">
+    <a class="save" id="remind-google" target="_blank" rel="noopener" data-t="remindGoogle">Google Calendar-এ বসাও</a>
+    <button type="button" class="line" id="remind-file" data-t="remindFile">iPhone বা অন্য ক্যালেন্ডারে বসাও</button>
+    <button type="button" class="plain" id="remind-close" data-t="remindClose">থাক</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
