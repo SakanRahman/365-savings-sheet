@@ -24,7 +24,7 @@ Keep the money somewhere you don't spend from, such as a clay bank or a separate
 - Tracks your total and tells you if you're ahead or behind
 - Paints one dot on a clay bank for every number you save
 - Adds a daily reminder to your calendar
-- Prints the sheet on one A4 page
+- Prints the sheet on one A4 page from your browser's print menu
 - Backs up your record to a file and restores it
 
 ## Your data

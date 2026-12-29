@@ -32,12 +32,13 @@
   <section class="today">
     <div class="today-main">
       <h1 data-t="headline">প্রতিদিন একটা সংখ্যা কাটো। বছর শেষে ৬৬,৭৯৫ টাকা।</h1>
+      <p class="lead" data-t="lead">হাত খালি থাকলে ছোট সংখ্যা, বেতনের দিন বড়টা। যে ক্রমেই কাটো, যোগফল একই।</p>
 
       <div class="ask" id="ask">
         <h2 id="ask-title" data-t="ask">আজ হাতে কেমন টাকা আছে?</h2>
         <div class="bands" id="bands" role="group" aria-labelledby="ask-title"></div>
         <div class="pick" id="pick" aria-live="polite">
-          <p class="pick-empty" id="pick-empty"></p>
+          <p id="pick-empty"></p>
           <div class="pick-on" id="pick-on" hidden>
             <strong class="pick-num" id="pick-num"></strong>
             <div class="pick-actions">
@@ -52,6 +53,7 @@
       <div class="finished" id="finished" hidden>
         <h2 data-t="doneTitle">৩৬৫টা সংখ্যাই কাটা শেষ!</h2>
         <p data-t="doneText">এবার ব্যাংকটা ভাঙো। পুরো ৬৬,৭৯৫ টাকা তোমার।</p>
+        <button type="button" class="line" id="reset" data-t="reset">নতুন করে শুরু করো</button>
       </div>
     </div>
 
@@ -77,8 +79,6 @@
         <p class="sum-big"><span data-t="saved">জমেছে</span> <strong id="total"></strong></p>
         <p id="progress"></p>
         <p id="pace"></p>
-        <label class="goal"><span data-t="goal">কিসের জন্য জমাচ্ছো?</span>
-          <input type="text" id="goal" maxlength="60" autocomplete="off"></label>
       </div>
     </div>
   </section>
@@ -86,48 +86,17 @@
   <section class="sheet" aria-labelledby="sheet-title">
     <div class="sheet-head">
       <h2 id="sheet-title"></h2>
-      <p data-t="sheetHint">যত টাকা জমালে, সেই সংখ্যায় চাপ দাও। ভুল হলে আবার চাপ দিলেই ফিরে আসবে।</p>
+      <p data-t="sheetHint">যত টাকা জমালে, সেই সংখ্যায় চাপ দাও।</p>
     </div>
     <div class="grid" id="grid" role="group" aria-labelledby="sheet-title"></div>
   </section>
 
-  <section class="notes">
-    <div>
-      <h2 data-t="howTitle">নিয়মটা এই</h2>
-      <ol>
-        <li data-t="how1">খাতা থেকে যেকোনো একটা সংখ্যা বেছে নাও।</li>
-        <li data-t="how2">ঠিক তত টাকা আলাদা করে রাখো।</li>
-        <li data-t="how3">সংখ্যাটা কেটে দাও। ওটা আর ফিরে আসবে না।</li>
-      </ol>
-      <p data-t="howMiss">একদিন বাদ গেলে পরদিন দুটো কাটো।</p>
-    </div>
-    <div>
-      <h2 data-t="orderTitle">১, ২, ৩ করে এগোলে ডিসেম্বরে আটকে যাবে</h2>
-      <p data-t="orderText">ক্রম মেনে জমালে জানুয়ারিতে লাগে মাত্র ৪৯৬ টাকা, আর ডিসেম্বরে একাই ১০,৮৫০ টাকা। তাই হাত খালি থাকলে ছোট সংখ্যা কাটো, বেতনের দিন বড়টা। যে ক্রমেই কাটো, যোগফল একই থাকে।</p>
-    </div>
-    <div>
-      <h2 data-t="keepTitle">রোজ খরচের অ্যাকাউন্টে রেখো না</h2>
-      <p data-t="keepText">যে বিকাশ বা ব্যাংক অ্যাকাউন্ট থেকে রোজ খরচ করো, জমানো টাকা সেখানে রাখলে রিচার্জ আর খাওয়াদাওয়ায় মিশে যাবে। মাটির ব্যাংকে রাখো, কিংবা এমন আলাদা অ্যাকাউন্টে যেটায় হাত দাও না।</p>
-    </div>
-  </section>
-
-  <section class="records">
-    <div>
-      <h2 data-t="recentTitle">শেষ যা জমিয়েছো</h2>
-      <p id="recent-empty" data-t="recentEmpty">এখনো কিছু কাটা হয়নি। ছোট একটা সংখ্যা দিয়ে শুরু করো।</p>
-      <ul id="recent"></ul>
-    </div>
-    <div>
-      <h2 data-t="careTitle">খাতাটা যত্নে রাখো</h2>
-      <p data-t="careText">তোমার হিসাব শুধু এই ব্রাউজারেই থাকে। ব্রাউজারের ডেটা মুছলে বা ফোন বদলালে হারিয়ে যাবে, তাই মাসে একবার ব্যাকআপ নামিয়ে রাখো।</p>
-      <div class="tools">
-        <button type="button" class="line" id="backup" data-t="backup">ব্যাকআপ নামাও</button>
-        <button type="button" class="line" id="restore" data-t="restore">ব্যাকআপ ফেরাও</button>
-        <button type="button" class="line" id="print" data-t="print">খাতা প্রিন্ট করো</button>
-        <input type="file" id="file" accept=".json,application/json" hidden>
-      </div>
-      <label class="start"><span data-t="start">চ্যালেঞ্জ শুরুর দিন</span> <input type="date" id="start"></label>
-      <button type="button" class="plain" id="reset" data-t="reset">সব মুছে নতুন করে শুরু করো</button>
+  <section class="keep">
+    <p data-t="careText">হিসাব শুধু এই ব্রাউজারে থাকে। মাঝে মাঝে ব্যাকআপ নামিয়ে রাখো।</p>
+    <div class="tools">
+      <button type="button" class="line" id="backup" data-t="backup">ব্যাকআপ নামাও</button>
+      <button type="button" class="line" id="restore" data-t="restore">ব্যাকআপ ফেরাও</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
   </section>
 </main>
@@ -144,7 +113,7 @@
 
 <dialog id="remind" aria-labelledby="remind-title">
   <h2 id="remind-title" data-t="remindTitle">রোজ কখন মনে করাব?</h2>
-  <p data-t="remindText">তোমার ক্যালেন্ডারে প্রতিদিনের একটা রিমাইন্ডার বসবে, চ্যালেঞ্জের শেষ দিন পর্যন্ত। বন্ধ করতে চাইলে ক্যালেন্ডার থেকে মুছে দিলেই হবে।</p>
+  <p data-t="remindText">তোমার ক্যালেন্ডারে প্রতিদিনের একটা রিমাইন্ডার বসবে।</p>
   <label class="remind-time"><span data-t="remindTime">সময়</span> <input type="time" id="remind-time" required></label>
   <div class="remind-to">
     <a class="save" id="remind-google" target="_blank" rel="noopener" data-t="remindGoogle">Google Calendar-এ বসাও</a>

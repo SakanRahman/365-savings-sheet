@@ -1,7 +1,6 @@
 'use strict';
 
 const DAYS = 365;
-const GOAL_TOTAL = DAYS * (DAYS + 1) / 2; // 66,795
 const KEY = 'jomar-khata';
 const BANDS = [
   { id: 'low', from: 1, to: 100 },
@@ -14,17 +13,14 @@ const TEXT = {
     title: '৩৬৫ দিনের জমার খাতা: বছর শেষে ৬৬,৭৯৫ টাকা',
     switchTo: 'English',
     low: 'হাতে কম', mid: 'মোটামুটি', high: 'ভালোই',
-    pickHint: 'একটা বেছে নাও, খাতা থেকে মানানসই একটা সংখ্যা দেব। নিচের খাতায় নিজেও বেছে কাটতে পারো।',
-    todayDone: a => `আজ ${a} জমিয়েছো। চাইলে আরও একটা কাটতে পারো।`,
-    left: n => `${n}টা বাকি`,
+    todayDone: a => `আজ ${a} জমিয়েছো।`,
     save: a => `${a} জমালাম`,
-    progress: (n, rest) => `৩৬৫টার মধ্যে ${n}টা কাটা। আর ${rest} বাকি।`,
+    progress: n => `৩৬৫টার মধ্যে ${n}টা কাটা`,
     before: (d, n) => `চ্যালেঞ্জ শুরু ${d}, আর ${n} দিন বাকি।`,
     onTrack: d => `আজ ${d} নম্বর দিন। তুমি ঠিক পথেই আছো।`,
     ahead: n => `তুমি ${n} দিন এগিয়ে আছো।`,
     behind: n => `${n} দিন পিছিয়ে আছো। একদিনে দুটো কেটে ধরে ফেলো।`,
     over: n => `বছর শেষ, তবে ${n}টা সংখ্যা এখনো বাকি। কাটতে থাকো।`,
-    goalPh: 'যেমন: প্রথম ব্যবসা',
     sheetTitle: y => `${y} সালের খাতা`,
     cellOpen: a => `${a}, এখনো বাকি`,
     cellDone: (a, d) => `${a}, ${d} তারিখে জমা`,
@@ -49,44 +45,28 @@ const TEXT = {
     switchTo: 'বাংলা',
     name: 'The 365 Savings Sheet',
     headline: 'Cross off one number a day. End the year with ৳66,795.',
+    lead: 'Pick a small number when money is tight, a big one on payday. Any order gives the same total.',
     ask: 'How much can you spare today?',
     low: 'Not much', mid: 'Some', high: 'Plenty',
     another: 'Give me another',
-    pickHint: 'Choose one and you’ll get a number to match. You can also cross off any number yourself on the sheet below.',
-    todayDone: a => `You saved ${a} today. You can cross off another if you like.`,
-    left: n => `${n} left`,
+    todayDone: a => `You saved ${a} today.`,
     save: a => `I saved ${a}`,
     doneTitle: 'All 365 numbers are crossed off!',
     doneText: 'Time to break the bank. The full ৳66,795 is yours.',
     saved: 'Saved',
-    progress: (n, rest) => `${n} of 365 crossed off. ${rest} to go.`,
+    progress: n => `${n} of 365 crossed off`,
     before: (d, n) => `The challenge starts ${d}, ${n} ${n === '1' ? 'day' : 'days'} from now.`,
     onTrack: d => `Today is day ${d}. You’re on track.`,
     ahead: n => `You’re ${n} ${n === '1' ? 'day' : 'days'} ahead.`,
     behind: n => `You’re ${n} ${n === '1' ? 'day' : 'days'} behind. Cross off two in a day to catch up.`,
     over: n => `The year is over with ${n} left. Keep crossing them off.`,
-    goal: 'What are you saving for?',
-    goalPh: 'e.g. my first business',
     sheetTitle: y => `The ${y} sheet`,
-    sheetHint: 'Tap the number that matches what you saved. Tap it again if you made a mistake.',
+    sheetHint: 'Tap the number you saved.',
     cellOpen: a => `${a}, not saved yet`,
     cellDone: (a, d) => `${a}, saved on ${d}`,
-    howTitle: 'How it works',
-    how1: 'Pick any number on the sheet.',
-    how2: 'Put exactly that much money aside.',
-    how3: 'Cross the number off. You won’t need it again.',
-    howMiss: 'Missed a day? Cross off two the next day.',
-    orderTitle: 'Going 1, 2, 3 leaves you stuck in December',
-    orderText: 'In order, January costs only ৳496 but December alone costs ৳10,850. So cross off a small number when money is tight and a big one on payday. The total is the same in any order.',
-    keepTitle: 'Keep it out of your everyday account',
-    keepText: 'If your savings sit in the bKash or bank account you spend from, they’ll disappear into top-ups and meals. Use a clay bank, or a separate account you never touch.',
-    recentTitle: 'Your latest savings',
-    recentEmpty: 'Nothing crossed off yet. Start with a small number.',
-    careTitle: 'Look after your sheet',
-    careText: 'Your record is kept only in this browser. Clearing browser data or changing phones will lose it, so download a backup once a month.',
-    backup: 'Download backup', restore: 'Restore backup', print: 'Print the sheet',
-    start: 'Challenge start date',
-    reset: 'Erase everything and start over',
+    careText: 'Your record is kept only in this browser. Download a backup now and then.',
+    backup: 'Download backup', restore: 'Restore backup',
+    reset: 'Start a new sheet',
     savedToast: a => `${a} saved.`,
     removedToast: a => `${a} is back on the sheet.`,
     undo: 'Undo',
@@ -101,7 +81,7 @@ const TEXT = {
     cancel: 'Cancel',
     remindOpen: 'Remind me every day',
     remindTitle: 'When should we remind you?',
-    remindText: 'This adds a daily reminder to your calendar until the last day of the challenge. To stop it, delete it from your calendar.',
+    remindText: 'This adds a daily reminder to your calendar.',
     remindTime: 'Time',
     remindGoogle: 'Add to Google Calendar',
     remindFile: 'Add to iPhone or another calendar',
@@ -129,7 +109,7 @@ const validTime = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test
 /* ---------- State ---------- */
 
 // done: { "118": "2027-01-04", ... }
-const fresh = () => ({ done: {}, goal: '', start: '2027-01-01', remind: '21:00', lang: 'bn' });
+const fresh = () => ({ done: {}, remind: '21:00', lang: 'bn' });
 
 function clean(raw) {
   if (!raw || typeof raw !== 'object' || !raw.done || typeof raw.done !== 'object') return null;
@@ -138,8 +118,6 @@ function clean(raw) {
     const n = Number(k);
     if (Number.isInteger(n) && n >= 1 && n <= DAYS && validDate(date)) s.done[n] = date;
   }
-  if (typeof raw.goal === 'string') s.goal = raw.goal.slice(0, 60);
-  if (validDate(raw.start)) s.start = raw.start;
   if (validTime(raw.remind)) s.remind = raw.remind;
   if (raw.lang === 'en') s.lang = 'en';
   return s;
@@ -147,6 +125,12 @@ function clean(raw) {
 
 function load() {
   try { return clean(JSON.parse(localStorage.getItem(KEY))) || fresh(); } catch { return fresh(); }
+}
+
+// The year begins on 1 January 2027, or on the first day someone saves if they join later.
+function startDay() {
+  const first = Object.values(state.done).sort()[0] || today();
+  return first > '2027-01-01' ? first : '2027-01-01';
 }
 
 let state = load();
@@ -201,7 +185,7 @@ for (const b of BANDS) {
   b.el = document.createElement('button');
   b.el.type = 'button';
   b.el.className = 'band';
-  b.el.append(document.createElement('b'), document.createElement('span'), document.createElement('span'));
+  b.el.append(document.createElement('b'), document.createElement('span'));
   b.el.addEventListener('click', () => { band = b; suggest(); });
   $('bands').append(b.el);
 }
@@ -291,9 +275,9 @@ function confirmThen(text, yes, action) {
 /* ---------- Render ---------- */
 
 function paceText(count) {
-  const day = dayNo(today()) - dayNo(state.start) + 1;
+  const day = dayNo(today()) - dayNo(startDay()) + 1;
   if (count === DAYS) return '';
-  if (day < 1) return t('before', niceDate(state.start), num(1 - day));
+  if (day < 1) return t('before', niceDate(startDay()), num(1 - day));
   if (day > DAYS) return t('over', num(DAYS - count));
   if (count > day) return t('ahead', num(count - day));
   if (count < day - 1) return t('behind', num(day - 1 - count)); // today itself isn't late yet
@@ -315,18 +299,17 @@ function render() {
   $('lang').lang = state.lang === 'bn' ? 'en' : 'bn';
 
   for (const b of BANDS) {
-    const left = openIn(b).length;
     b.el.children[0].textContent = t(b.id);
     b.el.children[1].textContent = `৳${num(b.from)}–${num(b.to)}`;
-    b.el.children[2].textContent = t('left', num(left));
-    b.el.disabled = left === 0;
+    b.el.disabled = openIn(b).length === 0;
     b.el.setAttribute('aria-pressed', String(b === band));
   }
   $('ask').hidden = full;
   $('finished').hidden = !full;
   $('pick-on').hidden = picked === null;
-  $('pick-empty').hidden = picked !== null;
-  $('pick-empty').textContent = savedToday ? t('todayDone', taka(savedToday)) : t('pickHint');
+  $('pick-empty').hidden = picked !== null || !savedToday;
+  $('pick-empty').textContent = t('todayDone', taka(savedToday));
+  $('pick').hidden = picked === null && !savedToday;
   if (picked !== null) {
     $('pick-num').textContent = taka(picked);
     $('save').textContent = t('save', taka(picked));
@@ -334,16 +317,13 @@ function render() {
   }
 
   $('total').textContent = taka(total);
-  $('progress').textContent = t('progress', num(count), taka(GOAL_TOTAL - total));
+  $('progress').textContent = t('progress', num(count));
   $('pace').textContent = paceText(count);
   $('pot-title').textContent = t('pot', num(count));
   $('pot').classList.toggle('full', full);
   dots.forEach((d, i) => { d.classList.toggle('on', i < count); d.classList.toggle('y', d.yellow); });
-  if (document.activeElement !== $('goal')) $('goal').value = state.goal;
-  $('goal').placeholder = t('goalPh');
-  if (document.activeElement !== $('start')) $('start').value = state.start;
 
-  $('sheet-title').textContent = t('sheetTitle', num(Number(state.start.slice(0, 4)), false));
+  $('sheet-title').textContent = t('sheetTitle', num(Number(startDay().slice(0, 4)), false));
   for (let n = 1; n <= DAYS; n++) {
     const c = cells[n], date = state.done[n];
     c.firstChild.textContent = num(n);
@@ -355,17 +335,6 @@ function render() {
     if (!date && c.children.length > 1) c.lastChild.remove();
   }
 
-  const recent = nums.map((n, i) => ({ n, date: state.done[n], i }))
-    .sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n).slice(0, 7);
-  $('recent-empty').hidden = count > 0;
-  $('recent').replaceChildren(...recent.map(({ n, date }) => {
-    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
-    b.textContent = taka(n);
-    s.textContent = niceDate(date);
-    li.append(b, s);
-    return li;
-  }));
-  $('reset').hidden = count === 0;
 }
 
 // Every cross is a little different, like pen on paper, but stable per number.
@@ -382,9 +351,9 @@ function reminder() {
   const now = new Date();
   const [h, m] = state.remind.split(':').map(Number);
   // First reminder: the challenge's first day, or the next time that hour comes round.
-  let first = Math.max(dayNo(state.start), dayNo(today()));
+  let first = Math.max(dayNo(startDay()), dayNo(today()));
   if (first === dayNo(today()) && (now.getHours() * 60 + now.getMinutes()) >= h * 60 + m) first += 1;
-  const daysLeft = dayNo(state.start) + DAYS - first;
+  const daysLeft = dayNo(startDay()) + DAYS - first;
   const count = daysLeft > 0 ? daysLeft : Math.max(1, DAYS - Object.keys(state.done).length);
   // Times carry no zone, so 9pm stays 9pm wherever the calendar is.
   const stamp = mins => new Date(first * 864e5 + (h * 60 + m + mins) * 6e4).toISOString().slice(0, 19).replace(/[-:]/g, '');
@@ -475,9 +444,6 @@ $('lang').addEventListener('click', () => {
   $('toast').hidden = true;
   commit();
 });
-$('goal').addEventListener('input', () => { state.goal = $('goal').value; store(); });
-$('start').addEventListener('change', () => { if (validDate($('start').value)) { state.start = $('start').value; commit(); } });
-$('print').addEventListener('click', () => window.print());
 
 $('backup').addEventListener('click', () => {
   download(`365-savings-sheet-${today()}.json`, 'application/json', JSON.stringify(state, null, 2));
@@ -500,7 +466,7 @@ $('file').addEventListener('change', async () => {
 });
 $('reset').addEventListener('click', () => {
   confirmThen(t('resetAsk', num(Object.keys(state.done).length)), t('resetYes'), () => {
-    state = { ...fresh(), lang: state.lang, start: state.start };
+    state = { ...fresh(), lang: state.lang, remind: state.remind };
     band = picked = null;
     $('toast').hidden = true;
     commit();

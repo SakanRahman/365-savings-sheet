@@ -72,17 +72,18 @@ h1 {
   padding: .7rem .9rem; text-align: start; line-height: 1.35;
 }
 .band b { display: block; font-weight: 700; }
-.band span { display: block; color: var(--leaf); font-size: 1rem; }
+.band span { color: var(--leaf); font-size: 1rem; }
 .band:hover:not(:disabled) { border-color: var(--leaf); }
 .band[aria-pressed="true"] { border-color: var(--ganda); }
 .band:disabled { opacity: .55; cursor: default; }
 
-.pick { min-height: 7.5rem; display: flex; align-items: center; margin-top: .75rem; }
-.pick-empty { color: var(--leaf); max-width: 34em; }
+.lead { margin-top: 1rem; color: var(--leaf); max-width: 32em; }
+.pick { margin-top: 1rem; }
+#remind-open { margin-top: 1.25rem; }
 .pick-on { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .pick-num { font-size: 4.75rem; line-height: 1.2; font-weight: 800; font-stretch: 85%; color: var(--ganda); }
 .pick-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; }
-.finished p { font-size: 1.25rem; margin-top: .5rem; }
+.finished p { font-size: 1.25rem; margin-block: .5rem 1rem; }
 
 /* Clay bank */
 .bank svg { display: block; width: min(100%, 430px); margin-inline: auto; overflow: visible; }
@@ -101,12 +102,6 @@ h1 {
 .sum-big { font-size: 1.375rem; }
 .sum-big strong { font-size: 2.5rem; line-height: 1.2; font-weight: 800; font-stretch: 90%; margin-inline-start: .15em; }
 .sum p:not(.sum-big) { color: var(--leaf); }
-.goal { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .75rem; margin-top: .75rem; }
-.goal input {
-  width: 15rem; background: none; border: 0; border-bottom: 1.5px solid var(--leaf);
-  padding: .3rem .1rem; font-weight: 600; border-radius: 0;
-}
-.goal input::placeholder { color: var(--leaf); opacity: .8; font-weight: 400; }
 
 /* The sheet */
 .sheet { background: var(--paper); color: var(--ink); border-radius: 3px; padding: 1.75rem 1.75rem 2.25rem; }
@@ -134,25 +129,10 @@ h1 {
 .cell.new path + path { animation-delay: .18s; }
 @keyframes stroke { from { stroke-dashoffset: 1; } }
 
-/* Notes */
-.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; padding-block: 4rem 3.5rem; }
-.notes p, .notes ol { margin-top: .75rem; color: var(--leaf); }
-.notes ol { padding-inline-start: 1.4em; }
-:lang(bn) ol { list-style-type: bengali; }
-
-.records {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem 3.5rem;
-  border-top: 1px solid #2E6657; padding-block: 3rem 5rem;
-}
-.records p { color: var(--leaf); margin-top: .75rem; max-width: 38em; }
-#recent { list-style: none; padding: 0; margin-top: .75rem; }
-#recent li { display: flex; justify-content: space-between; padding-block: .35rem; max-width: 20rem; }
-#recent b { font-weight: 700; }
-#recent span { color: var(--leaf); }
-.tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
-.start { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; }
-.start input { background: var(--paper); color: var(--ink); border: 0; border-radius: 6px; padding: .4rem .7rem; }
-#reset { margin-top: .75rem; }
+/* Backup */
+.keep { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-block: 2rem 5rem; }
+.keep p { color: var(--leaf); }
+.tools { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 /* Toast and dialog */
 .toast {
@@ -178,12 +158,10 @@ dialog :focus-visible { outline-color: var(--pond); }
 
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(15, minmax(0, 1fr)); }
-  .notes { grid-template-columns: minmax(0, 1fr); max-width: 40em; }
 }
 @media (max-width: 800px) {
   .today { grid-template-columns: minmax(0, 1fr); padding-top: .25rem; }
   .bank svg { width: min(78%, 340px); }
-  .records { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .top, main { width: calc(100% - 2rem); }
@@ -202,7 +180,7 @@ dialog :focus-visible { outline-color: var(--pond); }
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
   body { background: #fff; }
-  .top, .today, .notes, .records, .sheet-head p, .toast { display: none !important; }
+  .top, .today, .keep, .sheet-head p, .toast { display: none !important; }
   main { width: 100%; }
   .sheet { margin: 0; padding: 0; }
   .sheet-head { margin-bottom: 4mm; }
